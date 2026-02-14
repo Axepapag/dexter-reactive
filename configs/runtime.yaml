@@ -1,0 +1,261 @@
+storage:
+  data_root: D:/Dexter-Reactive/data
+  event_log: events.jsonl
+  trace_log: trace_stream.jsonl
+  trace_log_memory: trace_stream_memory.jsonl
+  trace_log_subconscious: trace_stream_subconscious.jsonl
+  trace_log_forge: trace_stream_forge.jsonl
+  context_snapshot: context_snapshot.json
+  personal_log: D:/Dexter-Reactive/data/dexter_personal_log.jsonl
+  kg_db: kg.db
+output_filters:
+  trace_to_internal: true
+  strip_trace_from_user: false
+  response_only_mode: false
+  trace_markers:
+  - '### Runtime Trace:'
+  - '**Mission Update**'
+  - '**Personal Log**'
+  strip_json_blocks: false
+  strip_code_blocks: false
+  strip_inline_json: false
+  inline_json_fields:
+  - text
+  - message
+  - response
+  - answer
+  inline_json_fallback: I produced a structured response internally. Please rephrase
+    if you want a plain-text summary.
+  strip_mission_blocks: false
+  strip_personal_log_blocks: false
+  strip_prefix_sections:
+  - 'MISSION:'
+  - 'MISSION UPDATE:'
+  - '**MISSION:**'
+  - '**MISSION UPDATE:**'
+  - 'SUB_OBJECTIVES:'
+  - 'SUB OBJECTIVES:'
+  - '**SUB_OBJECTIVES:**'
+  - 'PERSONAL LOG:'
+  - '**PERSONAL LOG:**'
+  strip_inline_json_objects: false
+  trace_fallback_message: 'I captured the full runtime trace internally and removed
+    it from chat output. Continuing in direct mode for your request: {user_input}'
+  trace_fallback_no_input: I captured the full runtime trace internally and removed
+    it from chat output. Continuing in direct chat mode.
+  empty_user_reply_template: 'Received: {user_input}'
+  user_max_chars: 0
+context_filters:
+  drop_sources:
+  - test
+  purge_trace_like: false
+  purge_patterns: []
+log_sanitizer:
+  vector_policy: omit
+  vector_key_substrings:
+  - vector
+  - embedding
+output_tts:
+  enabled: true
+  provider: edge_tts
+  ollama_base_url: http://127.0.0.1:11434
+  fastapi_base_url: http://127.0.0.1:5005
+  fastapi_speech_path: /v1/audio/speech
+  model: edge_tts
+  voice: en-US-AndrewMultilingualNeural
+  edge_voice: en-US-AndrewMultilingualNeural
+  edge_rate: +35%
+  edge_pitch: -20Hz
+  edge_volume: +00%
+  edge_boundary: SentenceBoundary
+  edge_proxy: ''
+  edge_connect_timeout_sec: 10
+  edge_receive_timeout_sec: 60
+  edge_output_format: mp3
+  edge_ffmpeg_bin: bin/ffmpeg.exe
+  ffplay_bin: ''
+  suppress_trace_speech: true
+  enable_emotion_tags: false
+  tag_selector_prompt: 'Choose up to 2 expressive speech tags from this allowed list
+    only: {allowed}. Return strict JSON: {"tags":["..."]}.'
+  emotion_tags:
+  - chuckle
+  - cough
+  - gasp
+  - groan
+  - laugh
+  - sigh
+  - sniffle
+  - whimper
+  - yawn
+  response_format: wav
+  speed: 1.0
+  ignore_punctuation: true
+  max_chars: 10000
+  request_timeout_sec: 90
+  output_dir: D:/Dexter-Reactive/data/tts_audio
+  play_audio: true
+input_stt:
+  enabled: false
+  provider: assemblyai_streaming_v3
+  api_key: ''
+  api_key_env: ASSEMBLY_API_KEY
+  api_host: streaming.assemblyai.com
+  mode: push_to_talk
+  buffer_id: default
+  submit_to_dexter: false
+  allow_direct_submit: false
+  auto_send_enabled: true
+  auto_send_silence_sec: 5.0
+  correction_enabled: true
+  correction_attempts: 10
+  capitalize_sentences: true
+  correction_map: []
+  repeat_guard_sec: 12.0
+  duplicate_final_window_sec: 0
+  capture_backend: ffmpeg_dshow
+  ffmpeg_bin: ffmpeg
+  ffmpeg_input_device: Microphone (USB PnP Audio Device)
+  sample_rate: 16000
+  channels: 1
+  chunk_ms: 10
+  format_turns: true
+  publish_partial: true
+  push_to_talk:
+    initially_active: false
+  wake_word:
+    phrases:
+    - dexter
+    strip_phrase: true
+    active_window_sec: 20.0
+  recording:
+    enabled: false
+    mode: session
+    directory: data/stt_recordings
+    filename_prefix: mic_recording
+  source_worker: mic
+hotkeys:
+  enabled: true
+  cancel_auto_send_key: any
+  mute_tts_hotkeys:
+  - m
+  - M
+radio:
+  enabled: false
+reality_checker:
+  enabled: false
+  tier1_heuristics:
+    check_tool_history: true
+    check_file_exists: true
+    check_running_processes: false
+  claim_tracking:
+    window_seconds: 300
+    max_repetitions_before_jail: 3
+    similarity_threshold: 0.7
+  jail_mode:
+    enabled: false
+    target_slot: subconscious_b
+    jail_duration_turns: 3
+    auto_release: true
+    jail_system_prompt: You are taking over for Dexter while he serves a timeout for
+      repeated hallucinations. Be aggressive about demanding evidence. Verify all
+      claims against actual tool results and file system state. Never assume execution
+      occurred unless verified. Speak directly and firmly.
+subconscious_research:
+  enabled: true
+  max_turns: 4
+  max_seconds: 28.0
+  max_web_fetches: 3
+  max_file_ops: 3
+  max_file_list_entries: 60
+  max_file_read_chars: 5000
+  web_timeout_sec: 12.0
+  web_max_bytes: 260000
+  web_excerpt_chars: 22000
+  allow_outside_workspace: true
+  publish_when_noop: true
+  planner_history_items: 8
+  planner_evidence_items: 4
+  planner_chars_limit: 18000
+  max_payload_evidence_items: 6
+  max_payload_action_items: 10
+forge_web:
+  timeout_sec: 12.0
+  max_bytes: 260000
+  summary_chars: 220000
+forge_context:
+  enabled: true
+  include_parent_bundle: true
+  include_snapshot_bundle: true
+  include_skills_manifest: true
+  include_skill_load_errors: true
+  max_tool_activity_items: 0
+  max_conversation_items: 0
+dexter_prompts:
+  tool_result_user_text: Process latest tool result and respond.
+  personal_log_prompt: 'Update Dexter personal journal. Include observations, emotions,
+    frustrations, celebrations, milestones, and improvement ideas. Return JSON: {"entry":
+    "...", "importance": 0.0}.'
+  mission_objectives_prompt: 'Update current mission and sub-objectives for Dexter.
+    Return strict JSON: {"mission": "...", "sub_objectives": ["..."], "importance":
+    0.95}.'
+  situational_awareness_prompt: 'Review the frozen system invariants / situational awareness layer. Decide if anything should be added, removed, or modified. Return strict JSON: {"update": true|false, "summary": "...", "add": ["..."], "remove": ["..."], "modify": ["..."], "importance": 0.0}.'
+  action_decision_prompt: 'Decide execution routing. Return strict JSON only with
+    shape: {"use_forge":true|false,"use_terminal":true|false,"terminal_command":"string","terminal_timeout_sec":45,"reason":"short"}.
+    Set use_terminal true only when a direct shell command is the best immediate step.'
+dexter_worker:
+  llm_timeout_sec: 120.0
+  enable_personal_log: true
+  enable_mission_objectives: true
+  enable_action_routing: false
+  enforce_verified_execution_claims: false
+memory_retrieval:
+  top_k: 10
+  max_candidates: 30
+  min_score: 0.22
+  fallback_keep_best: false
+  stage_raw_structured_into_context: false
+memory_importance:
+  retrieval_score_weight: 0.55
+  focus_overlap_weight: 0.25
+  base_importance_weight: 0.10
+  recency_weight: 0.10
+  recency_half_life_days: 180.0
+  low_similarity_floor: 0.08
+  low_similarity_penalty: 0.35
+  high_overlap_boost_threshold: 0.45
+  high_overlap_boost: 0.08
+autonomy_tick:
+  enabled: False
+  fire_immediately: false
+  default_interval_sec: 300.0
+  poll_interval_sec: 0.25
+  targets:
+    dexter:
+      enabled: false
+      interval_sec: 300
+      slot: dexter
+      trigger: autonomy_tick_dexter
+      emit_full: true
+      emit_diff: false
+    subconscious_a:
+      enabled: true
+      interval_sec: 60.0
+      slot: subconscious_a
+      trigger: autonomy_tick_subconscious_a
+      emit_full: true
+      emit_diff: false
+    subconscious_b:
+      enabled: true
+      interval_sec: 60.0
+      slot: subconscious_b
+      trigger: autonomy_tick_subconscious_b
+      emit_full: true
+      emit_diff: false
+    memory:
+      enabled: true
+      interval_sec: 60.0
+      slot: memory
+      trigger: autonomy_tick_memory
+      emit_full: false
+      emit_diff: true
