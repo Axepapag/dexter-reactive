@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEXTER | REACTIVE RUNTIME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ui/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="logo" style="font-family: 'JetBrains Mono'; font-weight: 700; color: var(--accent); letter-spacing: 2px; margin-right: 12px;">DEXTER</div>
+        <div class="nav-buttons">
+          <button id="backBtn" title="Back">◄</button>
+          <button id="forwardBtn" title="Forward">►</button>
+          <button id="reloadBtn" title="Reload">↻</button>
+        </div>
+        <div class="omnibox-wrapper" style="flex: 1; position: relative; display: flex;">
+            <input id="urlInput" type="text" value="https://www.google.com" spellcheck="false" />
+        </div>
+        <button id="goBtn">GO</button>
+        <div style="width: 1px; height: 24px; background: var(--border); margin: 0 8px;"></div>
+        <div id="bridgeStatus" class="pill pending">BRIDGE LINKING...</div>
+        <div class="pill ok">SYSTEM ONLINE</div>
+      </header>
+
+      <main class="main">
+        <section class="browser-pane">
+          <iframe id="browserFrame" src="https://www.google.com" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-presentation"></iframe>
+        </section>
+
+        <aside class="side-panel">
+          <div class="tabs">
+            <button class="tab active" data-tab="chat">COMM LINK</button>
+            <button class="tab" data-tab="config">SYSTEM</button>
+            <button class="tab" data-tab="logs">TRACE</button>
+            <button class="tab" data-tab="forge">FORGE</button>
+          </div>
+
+          <div id="tab-chat" class="tab-panel active">
+            <div id="chatHistory" class="scroll"></div>
+            
+            <div class="stt-toolbar">
+              <label title="Voice Input Mode">
+                <span>MODE</span>
+                <select id="sttModeSelect">
+                  <option value="always_listen">ALWAYS</option>
+                  <option value="push_to_talk">PUSH</option>
+                  <option value="wake_word">WAKE</option>
+                </select>
+              </label>
+              
+              <div style="width: 1px; height: 16px; background: #333; margin: 0 4px;"></div>
+
+              <label class="stt-check" title="Submit to Dexter">
+                <input id="sttSubmitToDexter" type="checkbox" />
+                <span>SUBMIT</span>
+              </label>
+              <label class="stt-check" title="Enable Recording">
+                <input id="sttRecordEnabled" type="checkbox" />
+                <span>REC</span>
+              </label>
+              
+              <div style="flex: 1"></div>
+              
+              <span id="sttRecordingInfo" class="stt-meta">IDLE</span>
+            </div>
+            
+            <div class="composer">
+              <input id="chatInput" type="text" placeholder="TRANSMIT MESSAGE..." autocomplete="off" />
+              <button id="chatSend">SEND</button>
+            </div>
+          </div>
+
+          <div id="tab-config" class="tab-panel">
+            <div class="panel-header">
+              <span>RUNTIME CONFIGURATION</span>
+              <button id="refreshConfig" style="padding: 2px 6px; font-size: 10px;">SYNC</button>
+            </div>
+            <div id="configContainer" class="scroll"></div>
+          </div>
+
+          <div id="tab-logs" class="tab-panel">
+            <div class="panel-header"><span>SYSTEM EVENTS</span></div>
+            <div id="logsContainer" class="scroll mono"></div>
+          </div>
+
+          <div id="tab-forge" class="tab-panel">
+            <div class="panel-header"><span>FORGE OPERATIONS</span></div>
+            <div id="forgeContainer" class="scroll mono"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>
